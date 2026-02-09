@@ -1,0 +1,23 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: learn-course
+  
+  sql:
+    init:
+      mode: always
+
+  datasource:
+    url: jdbc:mysql://${LEARN_MYSQL_HOST:localhost}:${LEARN_MYSQL_PORT:3306}/${LEARN_MYSQL_DB:learn_platform}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=utf8
+    username: ${LEARN_MYSQL_USER:root}
+    password: ${LEARN_MYSQL_PASSWORD:root}
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true

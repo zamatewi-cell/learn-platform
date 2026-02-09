@@ -1,0 +1,23 @@
+{
+  "name": "learn-platform-dev-tools",
+  "version": "1.0.0",
+  "description": "Development tools for learn-platform",
+  "private": true,
+  "scripts": {
+    "prepare": "husky install",
+    "lint": "echo 'No JS files to lint yet'",
+    "format": "prettier --write \"**/*.{md,yml,json,yaml}\""
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^17.0.0",
+    "@commitlint/config-conventional": "^17.0.0",
+    "husky": "^8.0.0",
+    "lint-staged": "^13.0.0",
+    "prettier": "^2.0.0"
+  },
+  "lint-staged": {
+    "**/*.{md,yml,json,yaml}": [
+      "prettier --write"
+    ]
+  }
+}

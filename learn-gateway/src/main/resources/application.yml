@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: learn-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: learn-system
+          uri: http://localhost:8081
+          predicates:
+            - Path=/system/**
+          filters:
+            - StripPrefix=1
+        - id: learn-course
+          uri: http://localhost:8082
+          predicates:
+            - Path=/course/**
+          filters:
+            - StripPrefix=1
+
+security:
+  jwt:
+    issuer: learn-platform
+    secret: ${LEARN_JWT_SECRET:learn-platform-change-me-change-me-change-me-32bytes}
